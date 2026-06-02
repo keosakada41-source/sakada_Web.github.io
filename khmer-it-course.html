@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>វគ្គសិក្សា IT សម្រាប់អ្នកចាប់ផ្តើម</title>
+<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Fira+Code:wght@400;500;600&family=Moul&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1628;
+    --bg3: #141d35;
+    --card: #1a2540;
+    --card2: #1f2d4a;
+    --html: #e44d26;
+    --html-light: #ff6b35;
+    --css: #264de4;
+    --css-light: #4a90d9;
+    --js: #f7df1e;
+    --js-dark: #b8a000;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --text: #e8eaf6;
+    --text-muted: #8892b0;
+    --border: rgba(255,255,255,0.08);
+    --glow-html: 0 0 30px rgba(228,77,38,0.3);
+    --glow-css: 0 0 30px rgba(38,77,228,0.3);
+    --glow-js: 0 0 30px rgba(247,223,30,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Battambang', 'Khmer', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.8;
+  }
+
+  /* ===== ANIMATED BG ===== */
+  .stars {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(124,58,237,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(0,212,255,0.06) 0%, transparent 50%);
+  }
+  .stars::before {
+    content: '';
+    position: absolute; width: 100%; height: 100%;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 55% 25%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 90% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 70%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 20% 45%, rgba(0,212,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 85%, rgba(255,255,255,0.3) 0%, transparent 100%);
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: 0.6; } to { opacity: 1; } }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Moul', cursive;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 0.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration: none;
+    padding: 0.4rem 1rem; border-radius: 6px;
+    font-size: 0.85rem; transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .nav-links a:hover { color: var(--text); border-color: var(--border); background: var(--card); }
+  .nav-links a.html-link:hover { color: var(--html-light); border-color: var(--html); }
+  .nav-links a.css-link:hover { color: var(--css-light); border-color: var(--css); }
+  .nav-links a.js-link:hover { color: var(--js); border-color: var(--js-dark); }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 2rem 4rem;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent); padding: 0.4rem 1.2rem; border-radius: 100px;
+    font-size: 0.8rem; margin-bottom: 2rem;
+    animation: fadeDown 0.6s ease;
+  }
+  .hero-badge::before { content: '🎓'; font-size: 1rem; }
+  .hero h1 {
+    font-family: 'Moul', cursive;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+    animation: fadeDown 0.7s ease;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--html-light), var(--css-light), var(--js));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    max-width: 600px; color: var(--text-muted);
+    font-size: 1.05rem; margin-bottom: 3rem;
+    animation: fadeDown 0.8s ease;
+  }
+  .hero-cards {
+    display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 3rem; animation: fadeUp 0.9s ease;
+  }
+  .hero-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem 2rem;
+    text-align: center; cursor: pointer;
+    transition: all 0.3s; text-decoration: none; color: var(--text);
+    position: relative; overflow: hidden;
+    min-width: 160px;
+  }
+  .hero-card::before {
+    content: ''; position: absolute; inset: 0;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .hero-card.html::before { background: radial-gradient(circle at 50% 0%, rgba(228,77,38,0.15), transparent 70%); }
+  .hero-card.css::before { background: radial-gradient(circle at 50% 0%, rgba(38,77,228,0.15), transparent 70%); }
+  .hero-card.js::before { background: radial-gradient(circle at 50% 0%, rgba(247,223,30,0.15), transparent 70%); }
+  .hero-card:hover::before { opacity: 1; }
+  .hero-card.html:hover { border-color: var(--html); box-shadow: var(--glow-html); transform: translateY(-4px); }
+  .hero-card.css:hover { border-color: var(--css); box-shadow: var(--glow-css); transform: translateY(-4px); }
+  .hero-card.js:hover { border-color: var(--js-dark); box-shadow: var(--glow-js); transform: translateY(-4px); }
+  .hero-card .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .hero-card .part-num { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.2rem; }
+  .hero-card .part-name { font-size: 1rem; font-weight: 700; }
+  .hero-card.html .part-name { color: var(--html-light); }
+  .hero-card.css .part-name { color: var(--css-light); }
+  .hero-card.js .part-name { color: var(--js); }
+  .hero-scroll { color: var(--text-muted); font-size: 0.8rem; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+  /* ===== SECTION COMMON ===== */
+  .section { position: relative; z-index: 1; padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-tag {
+    display: inline-block; padding: 0.3rem 1rem; border-radius: 100px;
+    font-size: 0.75rem; margin-bottom: 1rem; font-weight: 700; letter-spacing: 1px;
+  }
+  .section-header h2 {
+    font-family: 'Moul', cursive;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    margin-bottom: 0.8rem; line-height: 1.4;
+  }
+  .section-header p { color: var(--text-muted); max-width: 550px; margin: 0 auto; }
+
+  /* ===== DIVIDER ===== */
+  .part-divider {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 1rem;
+    padding: 2rem 2rem 0; max-width: 1100px; margin: 0 auto;
+  }
+  .part-divider::before, .part-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .part-divider-label {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.6rem 1.5rem; border-radius: 100px;
+    border: 1px solid; font-size: 0.85rem; font-weight: 700; white-space: nowrap;
+  }
+
+  /* ===== LESSONS GRID ===== */
+  .lessons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .lesson-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .lesson-card:hover { transform: translateY(-4px); }
+  .lesson-header {
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .lesson-num {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700; font-family: 'Fira Code', monospace;
+    flex-shrink: 0;
+  }
+  .lesson-title { font-size: 0.95rem; font-weight: 700; }
+  .lesson-body { padding: 0 1.5rem 1.5rem; }
+  .lesson-desc { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.7; }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #060d1f; border-radius: 10px;
+    overflow: hidden; border: 1px solid rgba(255,255,255,0.06);
+    font-family: 'Fira Code', monospace; font-size: 0.78rem;
+  }
+  .code-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.5rem 1rem;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .code-dots { display: flex; gap: 5px; }
+  .code-dots span { width: 10px; height: 10px; border-radius: 50%; }
+  .code-dots span:nth-child(1) { background: #ff5f57; }
+  .code-dots span:nth-child(2) { background: #ffbd2e; }
+  .code-dots span:nth-child(3) { background: #28c840; }
+  .code-lang { font-size: 0.7rem; color: var(--text-muted); }
+  .code-content { padding: 1rem; line-height: 1.6; overflow-x: auto; }
+  .code-content pre { white-space: pre; }
+
+  /* Syntax colors */
+  .t { color: #89ddff; } /* tag */
+  .a { color: #c792ea; } /* attr */
+  .v { color: #c3e88d; } /* value */
+  .s { color: #f07178; } /* selector */
+  .p { color: #89ddff; } /* property */
+  .cv { color: #c3e88d; } /* css value */
+  .k { color: #c792ea; } /* keyword */
+  .fn { color: #82aaff; } /* function */
+  .str { color: #c3e88d; } /* string */
+  .num { color: #f78c6c; } /* number */
+  .cm { color: #546e7a; font-style: italic; } /* comment */
+  .op { color: #89ddff; } /* operator */
+
+  .lesson-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 1rem; }
+  .tag-badge {
+    font-size: 0.68rem; padding: 0.2rem 0.6rem; border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+  }
+
+  /* ===== HTML THEME ===== */
+  .html-theme .section-tag { background: rgba(228,77,38,0.15); color: var(--html-light); border: 1px solid rgba(228,77,38,0.3); }
+  .html-theme .lesson-card:hover { border-color: var(--html); box-shadow: var(--glow-html); }
+  .html-theme .lesson-num { background: rgba(228,77,38,0.15); color: var(--html-light); }
+  .html-theme .section-header h2 { color: var(--html-light); }
+  .html-theme .tag-badge { background: rgba(228,77,38,0.1); color: var(--html-light); border: 1px solid rgba(228,77,38,0.2); }
+  .part-divider.html-div .part-divider-label { color: var(--html-light); border-color: rgba(228,77,38,0.4); background: rgba(228,77,38,0.08); }
+
+  /* ===== CSS THEME ===== */
+  .css-theme .section-tag { background: rgba(38,77,228,0.15); color: var(--css-light); border: 1px solid rgba(38,77,228,0.3); }
+  .css-theme .lesson-card:hover { border-color: var(--css); box-shadow: var(--glow-css); }
+  .css-theme .lesson-num { background: rgba(38,77,228,0.15); color: var(--css-light); }
+  .css-theme .section-header h2 { color: var(--css-light); }
+  .css-theme .tag-badge { background: rgba(38,77,228,0.1); color: var(--css-light); border: 1px solid rgba(38,77,228,0.2); }
+  .part-divider.css-div .part-divider-label { color: var(--css-light); border-color: rgba(38,77,228,0.4); background: rgba(38,77,228,0.08); }
+
+  /* ===== JS THEME ===== */
+  .js-theme .section-tag { background: rgba(247,223,30,0.12); color: var(--js); border: 1px solid rgba(247,223,30,0.3); }
+  .js-theme .lesson-card:hover { border-color: var(--js-dark); box-shadow: var(--glow-js); }
+  .js-theme .lesson-num { background: rgba(247,223,30,0.12); color: var(--js); }
+  .js-theme .section-header h2 { color: var(--js); }
+  .js-theme .tag-badge { background: rgba(247,223,30,0.08); color: var(--js); border: 1px solid rgba(247,223,30,0.2); }
+  .part-divider.js-div .part-divider-label { color: var(--js); border-color: rgba(247,223,30,0.4); background: rgba(247,223,30,0.08); }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-section {
+    position: relative; z-index: 1;
+    background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem;
+  }
+  .progress-inner { max-width: 1100px; margin: 0 auto; }
+  .progress-title { font-family: 'Moul', cursive; font-size: 1.2rem; text-align: center; margin-bottom: 2.5rem; }
+  .progress-steps { display: flex; gap: 0; align-items: center; justify-content: center; }
+  .progress-step { display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 200px; }
+  .step-circle {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; border: 2px solid var(--border);
+    background: var(--bg); margin-bottom: 0.8rem;
+    position: relative;
+  }
+  .step-circle.html { border-color: var(--html); background: rgba(228,77,38,0.1); box-shadow: 0 0 20px rgba(228,77,38,0.2); }
+  .step-circle.css { border-color: var(--css); background: rgba(38,77,228,0.1); box-shadow: 0 0 20px rgba(38,77,228,0.2); }
+  .step-circle.js { border-color: var(--js-dark); background: rgba(247,223,30,0.08); box-shadow: 0 0 20px rgba(247,223,30,0.2); }
+  .step-label { font-size: 0.82rem; color: var(--text-muted); text-align: center; line-height: 1.4; }
+  .step-label strong { display: block; color: var(--text); font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .progress-line { flex: 1; height: 2px; background: linear-gradient(90deg, var(--html), var(--css)); max-width: 80px; }
+  .progress-line.css-js { background: linear-gradient(90deg, var(--css), var(--js-dark)); }
+
+  /* ===== TIP BOXES ===== */
+  .tip-box {
+    background: rgba(0,212,255,0.06); border: 1px solid rgba(0,212,255,0.2);
+    border-left: 3px solid var(--accent); border-radius: 8px;
+    padding: 1rem 1.2rem; margin: 1rem 0;
+    font-size: 0.82rem; color: var(--text-muted);
+  }
+  .tip-box strong { color: var(--accent); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    position: relative; z-index: 1;
+    background: var(--bg2); border-top: 1px solid var(--border);
+    padding: 3rem 2rem; text-align: center;
+  }
+  .footer-logo { font-family: 'Moul', cursive; font-size: 1.2rem; margin-bottom: 0.8rem; }
+  .footer-logo span { background: linear-gradient(135deg, var(--html-light), var(--css-light), var(--js)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  footer p { color: var(--text-muted); font-size: 0.82rem; }
+  .footer-tech { display: flex; gap: 1rem; justify-content: center; margin: 1rem 0; flex-wrap: wrap; }
+  .footer-tech span {
+    padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.75rem;
+    font-family: 'Fira Code', monospace;
+  }
+  .footer-tech span.h { background: rgba(228,77,38,0.1); color: var(--html-light); border: 1px solid rgba(228,77,38,0.2); }
+  .footer-tech span.c { background: rgba(38,77,228,0.1); color: var(--css-light); border: 1px solid rgba(38,77,228,0.2); }
+  .footer-tech span.j { background: rgba(247,223,30,0.08); color: var(--js); border: 1px solid rgba(247,223,30,0.2); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 1.8rem; }
+    .progress-steps { flex-direction: column; }
+    .progress-line { width: 2px; height: 30px; background: linear-gradient(180deg, var(--html), var(--css)) !important; }
+    .lessons-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== QUIZ MINI ===== */
+  .quiz-box {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem; margin-top: 1rem;
+  }
+  .quiz-q { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.4rem; }
+  .quiz-opt {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.5rem 0.8rem;
+    font-size: 0.78rem; cursor: pointer; transition: all 0.2s;
+    text-align: left;
+  }
+  .quiz-opt:hover { border-color: var(--accent); color: var(--accent); }
+  .quiz-opt.correct { border-color: #28c840; color: #28c840; background: rgba(40,200,64,0.08); }
+  .quiz-opt.wrong { border-color: #ff5f57; color: #ff5f57; background: rgba(255,95,87,0.08); }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🖥️ IT Course KH</div>
+  <ul class="nav-links">
+    <li><a href="#part1" class="html-link">📄 HTML</a></li>
+    <li><a href="#part2" class="css-link">🎨 CSS</a></li>
+    <li><a href="#part3" class="js-link">⚡ JavaScript</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">វគ្គសិក្សាសម្រាប់អ្នកទើបចាប់ផ្តើម</div>
+  <h1><span>Web Development Course</span><br>SAKADA_WEB</h1>
+  <p>រៀន​ — HTML, CSS, JavaScript សម្រាប់សិស្សនិស្សិត IT ថ្មី</p>
+  <div class="hero-cards">
+    <a href="#part1" class="hero-card html">
+      <div class="icon">📄</div>
+      <div class="part-num">ផ្នែកទី ១</div>
+      <div class="part-name">HTML</div>
+    </a>
+    <a href="#part2" class="hero-card css">
+      <div class="icon">🎨</div>
+      <div class="part-num">ផ្នែកទី ២</div>
+      <div class="part-name">CSS</div>
+    </a>
+    <a href="#part3" class="hero-card js">
+      <div class="icon">⚡</div>
+      <div class="part-num">ផ្នែកទី ៣</div>
+      <div class="part-name">JavaScript</div>
+    </a>
+  </div>
+  <div class="hero-scroll">↓ ចូលមើលមេរៀន</div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="progress-inner">
+    <div class="progress-title">🗺️ ផ្លូវការរៀន</div>
+    <div class="progress-steps">
+      <div class="progress-step">
+        <div class="step-circle html">📄</div>
+        <div class="step-label"><strong>HTML</strong>ស្ថាបត្យកម្ម<br>គេហទំព័រ</div>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step">
+        <div class="step-circle css">🎨</div>
+        <div class="step-label"><strong>CSS</strong>រចនា &amp;<br>ប្រើស្រស់</div>
+      </div>
+      <div class="progress-line css-js"></div>
+      <div class="progress-step">
+        <div class="step-circle js">⚡</div>
+        <div class="step-label"><strong>JavaScript</strong>មុខងារ &amp;<br>ចលនា</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PART 1: HTML ==================== -->
+<div class="part-divider html-div" id="part1">
+  <div class="part-divider-label">📄 ផ្នែកទី ១ — HTML (HyperText Markup Language)</div>
+</div>
+
+<div class="section html-theme">
+  <div class="section-header">
+    <div class="section-tag">PART 1</div>
+    <h2>📄 HTML — ឆ្អឹងខ្នងនៃគេហទំព័រ</h2>
+    <p>HTML គឺជាភាសាស្ថាបនាគ្រឹះ។ ចូររៀនពី tag, structure, form, table និងច្រើនទៀត!</p>
+  </div>
+  <div class="lessons-grid">
+
+    <!-- HTML L1 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">01</div>
+        <div class="lesson-title">HTML គឺជាអ្វី?</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">HTML (HyperText Markup Language) គឺជាភាសាដែលប្រើសាងសង់រចនាសម្ព័ន្ធគេហទំព័រ។ Browser ដូចជា Chrome, Firefox អានHTML ហើយបង្ហាញជាទំព័រ Web។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">HTML</span></div>
+          <div class="code-content"><pre><span class="cm">&lt;!-- ឯកសារ HTML ដំបូងបំផុត --&gt;</span>
+<span class="t">&lt;!DOCTYPE html&gt;</span>
+<span class="t">&lt;html&gt;</span>
+  <span class="t">&lt;head&gt;</span>
+    <span class="t">&lt;title&gt;</span>ទំព័ររបស់ខ្ញុំ<span class="t">&lt;/title&gt;</span>
+  <span class="t">&lt;/head&gt;</span>
+  <span class="t">&lt;body&gt;</span>
+    <span class="t">&lt;h1&gt;</span>សួស្ដី ពិភពលោក!<span class="t">&lt;/h1&gt;</span>
+    <span class="t">&lt;p&gt;</span>នេះជាទំព័រដំបូង។<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></pre></div>
+        </div>
+        <div class="tip-box"><strong>💡 ចំណុចសំខាន់:</strong> គ្រប់ tag ត្រូវបិទ! <code>&lt;p&gt;...&lt;/p&gt;</code></div>
+        <div class="lesson-tags">
+          <span class="tag-badge">&lt;html&gt;</span>
+          <span class="tag-badge">&lt;head&gt;</span>
+          <span class="tag-badge">&lt;body&gt;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML L2 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">02</div>
+        <div class="lesson-title">Heading និង Paragraph</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">Heading (h1–h6) ប្រើសម្រាប់ចំណងជើង ហើយ p ប្រើសម្រាប់កថាខណ្ឌ។ h1 ធំបំផុត, h6 តូចបំផុត។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">HTML</span></div>
+          <div class="code-content"><pre><span class="t">&lt;h1&gt;</span>ចំណងជើងធំ (ថ្នាក់ 1)<span class="t">&lt;/h1&gt;</span>
+<span class="t">&lt;h2&gt;</span>ចំណងជើងមធ្យម (ថ្នាក់ 2)<span class="t">&lt;/h2&gt;</span>
+<span class="t">&lt;h3&gt;</span>ចំណងជើងតូច (ថ្នាក់ 3)<span class="t">&lt;/h3&gt;</span>
+<span class="t">&lt;p&gt;</span>នេះជាកថាខណ្ឌ (paragraph)
+ដែលមានអក្សរច្រើន។<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;p&gt;</span>
+  <span class="t">&lt;strong&gt;</span>ជាក្រាស<span class="t">&lt;/strong&gt;</span> ឬ
+  <span class="t">&lt;em&gt;</span>ទ្រេត<span class="t">&lt;/em&gt;</span>
+<span class="t">&lt;/p&gt;</span></pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">&lt;h1&gt;-&lt;h6&gt;</span>
+          <span class="tag-badge">&lt;p&gt;</span>
+          <span class="tag-badge">&lt;strong&gt;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML L3 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">03</div>
+        <div class="lesson-title">Links និង Images</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">ប្រើ &lt;a&gt; ដើម្បីភ្ជាប់ Link ហើយ &lt;img&gt; ដើម្បីបង្ហាញរូបភាព។ attribute href និង src ចាំបាច់ណាស់!</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">HTML</span></div>
+          <div class="code-content"><pre><span class="cm">&lt;!-- Link ភ្ជាប់ទំព័រ --&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href=</span><span class="v">"https://google.com"</span>
+   <span class="a">target=</span><span class="v">"_blank"</span><span class="t">&gt;</span>
+  ចូល Google
+<span class="t">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- រូបភាព --&gt;</span>
+<span class="t">&lt;img</span>
+  <span class="a">src=</span><span class="v">"photo.jpg"</span>
+  <span class="a">alt=</span><span class="v">"ពិពណ៌នារូប"</span>
+  <span class="a">width=</span><span class="v">"300"</span>
+<span class="t">/&gt;</span></pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">&lt;a href&gt;</span>
+          <span class="tag-badge">&lt;img src&gt;</span>
+          <span class="tag-badge">target="_blank"</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML L4 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">04</div>
+        <div class="lesson-title">Lists — បញ្ជី</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">HTML មាន 2 ប្រភេទបញ្ជីសំខាន់: ul (unordered = មានចំណុច) និង ol (ordered = មានលេខ)។ ក្នុងនោះ li គឺជារាល់ item។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">HTML</span></div>
+          <div class="code-content"><pre><span class="cm">&lt;!-- បញ្ជីមានចំណុច --&gt;</span>
+<span class="t">&lt;ul&gt;</span>
+  <span class="t">&lt;li&gt;</span>HTML<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>CSS<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>JavaScript<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ul&gt;</span>
+
+<span class="cm">&lt;!-- បញ្ជីមានលេខ --&gt;</span>
+<span class="t">&lt;ol&gt;</span>
+  <span class="t">&lt;li&gt;</span>ចូល Browser<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>វាយ URL<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>ចុច Enter<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ol&gt;</span></pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">&lt;ul&gt;</span>
+          <span class="tag-badge">&lt;ol&gt;</span>
+          <span class="tag-badge">&lt;li&gt;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML L5 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">05</div>
+        <div class="lesson-title">Table — តារាង</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">Table ប្រើដើម្បីបង្ហាញទិន្នន័យជាជួរ។ tr = row, th = ក្បាល, td = ចំទាំ data ធម្មតា។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">HTML</span></div>
+          <div class="code-content"><pre><span class="t">&lt;table</span> <span class="a">border=</span><span class="v">"1"</span><span class="t">&gt;</span>
+  <span class="t">&lt;thead&gt;</span>
+    <span class="t">&lt;tr&gt;</span>
+      <span class="t">&lt;th&gt;</span>ឈ្មោះ<span class="t">&lt;/th&gt;</span>
+      <span class="t">&lt;th&gt;</span>ពិន្ទុ<span class="t">&lt;/th&gt;</span>
+    <span class="t">&lt;/tr&gt;</span>
+  <span class="t">&lt;/thead&gt;</span>
+  <span class="t">&lt;tbody&gt;</span>
+    <span class="t">&lt;tr&gt;</span>
+      <span class="t">&lt;td&gt;</span>ដារ៉ា<span class="t">&lt;/td&gt;</span>
+      <span class="t">&lt;td&gt;</span>90<span class="t">&lt;/td&gt;</span>
+    <span class="t">&lt;/tr&gt;</span>
+  <span class="t">&lt;/tbody&gt;</span>
+<span class="t">&lt;/table&gt;</span></pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">&lt;table&gt;</span>
+          <span class="tag-badge">&lt;tr&gt;</span>
+          <span class="tag-badge">&lt;th&gt;</span>
+          <span class="tag-badge">&lt;td&gt;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML L6 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">06</div>
+        <div class="lesson-title">Form — ទម្រង់បំពេញ</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">Form ប្រើប្រាស់ដើម្បីទទួលព័ត៌មានពីអ្នកប្រើ ដូចជា Login, Register, ការស្នើសុំ ។ input, button, label ជ Element ចំបង!</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">HTML</span></div>
+          <div class="code-content"><pre><span class="t">&lt;form</span> <span class="a">action=</span><span class="v">"/submit"</span><span class="t">&gt;</span>
+  <span class="t">&lt;label&gt;</span>ឈ្មោះ:<span class="t">&lt;/label&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="v">"text"</span>
+         <span class="a">placeholder=</span><span class="v">"វាយឈ្មោះ"</span><span class="t">/&gt;</span>
+
+  <span class="t">&lt;label&gt;</span>Email:<span class="t">&lt;/label&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="v">"email"</span>
+         <span class="a">required</span><span class="t">/&gt;</span>
+
+  <span class="t">&lt;button</span> <span class="a">type=</span><span class="v">"submit"</span><span class="t">&gt;</span>
+    ផ្ញើ
+  <span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/form&gt;</span></pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">&lt;form&gt;</span>
+          <span class="tag-badge">&lt;input&gt;</span>
+          <span class="tag-badge">&lt;button&gt;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML L7 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">07</div>
+        <div class="lesson-title">Div និង Semantic HTML</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">div ប្រើដើម្បីបែងចែកផ្នែក។ HTML5 បន្ថែម semantic tags ដូចជា header, nav, main, section, footer — ដើម្បីឱ្យ code ជា meaning ច្បាស់ជាង។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">HTML5</span></div>
+          <div class="code-content"><pre><span class="t">&lt;header&gt;</span>
+  <span class="t">&lt;nav&gt;</span>Menu<span class="t">&lt;/nav&gt;</span>
+<span class="t">&lt;/header&gt;</span>
+
+<span class="t">&lt;main&gt;</span>
+  <span class="t">&lt;section&gt;</span>
+    <span class="t">&lt;h2&gt;</span>អំពីយើង<span class="t">&lt;/h2&gt;</span>
+    <span class="t">&lt;p&gt;</span>ព័ត៌មាន...<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;/section&gt;</span>
+  <span class="t">&lt;aside&gt;</span>ផ្នែកខាង<span class="t">&lt;/aside&gt;</span>
+<span class="t">&lt;/main&gt;</span>
+
+<span class="t">&lt;footer&gt;</span>©2024<span class="t">&lt;/footer&gt;</span></pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">&lt;header&gt;</span>
+          <span class="tag-badge">&lt;main&gt;</span>
+          <span class="tag-badge">&lt;footer&gt;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML L8 QUIZ -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">❓</div>
+        <div class="lesson-title">សំណួរ HTML</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">សាកល្បងចំណេះដឹង HTML! ជ្រើសចម្លើយដែលត្រឹមត្រូវ។</p>
+        <div class="quiz-box">
+          <div class="quiz-q">Tag មួយណាបង្ហាញ Heading ធំបំផុត?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">A. &lt;h6&gt;</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'correct')">B. &lt;h1&gt;</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">C. &lt;header&gt;</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">D. &lt;big&gt;</button>
+          </div>
+        </div>
+        <div class="quiz-box" style="margin-top:0.8rem">
+          <div class="quiz-q">Attribute មួយណាជួយ &lt;img&gt; ឱ្យ Screen Reader អានបាន?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">A. title</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">B. src</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'correct')">C. alt</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">D. id</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== PART 2: CSS ==================== -->
+<div class="part-divider css-div" id="part2">
+  <div class="part-divider-label">🎨 ផ្នែកទី ២ — CSS (Cascading Style Sheets)</div>
+</div>
+
+<div class="section css-theme">
+  <div class="section-header">
+    <div class="section-tag">PART 2</div>
+    <h2>🎨 CSS — ស្លៀកពាក់ គេហទំព័រ</h2>
+    <p>CSS ជួយបន្ថែម Color, Font, Layout, Animation ឱ្យ HTML ក្លាយជាទំព័រស្រស់ស្អាត</p>
+  </div>
+  <div class="lessons-grid">
+
+    <!-- CSS L1 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">01</div>
+        <div class="lesson-title">CSS គឺជាអ្វី?</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">CSS (Cascading Style Sheets) ប្រើដើម្បីរចនា HTML element ដូចជា ពណ៌, ទំហំ, Font, Margin, Padding. មាន 3 វិធីប្រើ: Inline, Internal, External.</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span></div>
+          <div class="code-content"><pre><span class="cm">/* External CSS (best practice) */</span>
+<span class="cm">/* file: style.css */</span>
+
+<span class="s">body</span> {
+  <span class="p">background-color</span>: <span class="cv">#f0f4ff</span>;
+  <span class="p">font-family</span>: <span class="cv">'Battambang', sans-serif</span>;
+  <span class="p">color</span>: <span class="cv">#333</span>;
+}
+
+<span class="cm">/* Link ក្នុង HTML */</span>
+<span class="cm">&lt;link rel="stylesheet" href="style.css"&gt;</span></pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">selector</span>
+          <span class="tag-badge">property</span>
+          <span class="tag-badge">value</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS L2 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">02</div>
+        <div class="lesson-title">Selector ប្រភេទផ្សេងៗ</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">Selector ជួយជ្រើសរើស element ដែលចង់រចនា។ Element, Class (.), ID (#), Pseudo (:hover) ជា Selector ដែលប្រើច្រើន។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span></div>
+          <div class="code-content"><pre><span class="cm">/* Element selector */</span>
+<span class="s">p</span> { <span class="p">color</span>: <span class="cv">blue</span>; }
+
+<span class="cm">/* Class selector */</span>
+<span class="s">.card</span> { <span class="p">background</span>: <span class="cv">white</span>; }
+
+<span class="cm">/* ID selector */</span>
+<span class="s">#header</span> { <span class="p">height</span>: <span class="cv">80px</span>; }
+
+<span class="cm">/* Pseudo selector */</span>
+<span class="s">a:hover</span> { <span class="p">color</span>: <span class="cv">red</span>; }
+<span class="s">li:first-child</span> { <span class="p">font-weight</span>: <span class="cv">bold</span>; }
+
+<span class="cm">/* Combinator */</span>
+<span class="s">div p</span> { <span class="p">margin</span>: <span class="cv">10px</span>; }</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">.class</span>
+          <span class="tag-badge">#id</span>
+          <span class="tag-badge">:hover</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS L3 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">03</div>
+        <div class="lesson-title">Box Model — ប្រអប់ CSS</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">គ្រប់ element HTML មាន Box Model = content + padding + border + margin។ ការយល់ Box Model ជួយឱ្យ Layout ត្រូវតាមដែលចង់បាន។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span></div>
+          <div class="code-content"><pre><span class="s">.box</span> {
+  <span class="cm">/* Content */</span>
+  <span class="p">width</span>: <span class="cv">200px</span>;
+  <span class="p">height</span>: <span class="cv">100px</span>;
+
+  <span class="cm">/* ចន្លោះក្នុង */</span>
+  <span class="p">padding</span>: <span class="cv">20px</span>;
+
+  <span class="cm">/* ស៊ុម */</span>
+  <span class="p">border</span>: <span class="cv">2px solid #333</span>;
+
+  <span class="cm">/* ចន្លោះក្រៅ */</span>
+  <span class="p">margin</span>: <span class="cv">15px auto</span>;
+
+  <span class="cm">/* ការគណនារួមបញ្ចូល padding */</span>
+  <span class="p">box-sizing</span>: <span class="cv">border-box</span>;
+}</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">padding</span>
+          <span class="tag-badge">margin</span>
+          <span class="tag-badge">border</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS L4 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">04</div>
+        <div class="lesson-title">Colors &amp; Typography</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">CSS មានវិធីបញ្ជាក់ពណ៌ច្រើន: ឈ្មោះ, HEX (#ff0000), RGB, HSL។ Font-family, size, weight, line-height ក្នុង Text Typography ចំបង។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span></div>
+          <div class="code-content"><pre><span class="s">h1</span> {
+  <span class="p">color</span>: <span class="cv">#e44d26</span>;
+  <span class="p">font-family</span>: <span class="cv">'Battambang', sans-serif</span>;
+  <span class="p">font-size</span>: <span class="cv">2rem</span>;
+  <span class="p">font-weight</span>: <span class="cv">700</span>;
+  <span class="p">letter-spacing</span>: <span class="cv">2px</span>;
+  <span class="p">line-height</span>: <span class="cv">1.5</span>;
+}
+
+<span class="s">body</span> {
+  <span class="cm">/* RGB ជាមួយ opacity */</span>
+  <span class="p">background</span>: <span class="cv">rgba(0,0,0,0.8)</span>;
+  <span class="p">color</span>: <span class="cv">hsl(220, 30%, 90%)</span>;
+}</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">color: hex</span>
+          <span class="tag-badge">font-size</span>
+          <span class="tag-badge">font-weight</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS L5 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">05</div>
+        <div class="lesson-title">Flexbox — Layout ទំនើប</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">Flexbox ជាប្រព័ន្ធ Layout ដ៏ប្រសើរ ប្រើដើម្បីតម្រៀប element ជាជួរ (row) ឬជួរឈរ (column) ឱ្យ responsive និងស្អាត។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span></div>
+          <div class="code-content"><pre><span class="s">.container</span> {
+  <span class="p">display</span>: <span class="cv">flex</span>;
+  <span class="p">flex-direction</span>: <span class="cv">row</span>;
+  <span class="p">justify-content</span>: <span class="cv">center</span>;
+  <span class="p">align-items</span>: <span class="cv">center</span>;
+  <span class="p">gap</span>: <span class="cv">20px</span>;
+  <span class="p">flex-wrap</span>: <span class="cv">wrap</span>;
+}
+
+<span class="s">.item</span> {
+  <span class="p">flex</span>: <span class="cv">1</span>; <span class="cm">/* grow equally */</span>
+  <span class="p">min-width</span>: <span class="cv">200px</span>;
+}</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">display:flex</span>
+          <span class="tag-badge">justify-content</span>
+          <span class="tag-badge">align-items</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS L6 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">06</div>
+        <div class="lesson-title">Grid Layout</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">CSS Grid ជួយបង្កើត Layout ជាក្រឡា (rows &amp; columns) ដ៏ស្មុគ្រស្មាញ ដូចជា Dashboard, Photo Gallery, Card Layout ។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span></div>
+          <div class="code-content"><pre><span class="s">.grid</span> {
+  <span class="p">display</span>: <span class="cv">grid</span>;
+  <span class="cm">/* 3 ជួរ ស្មើគ្នា */</span>
+  <span class="p">grid-template-columns</span>:
+    <span class="cv">repeat(3, 1fr)</span>;
+  <span class="p">gap</span>: <span class="cv">16px</span>;
+}
+
+<span class="cm">/* Responsive: 1 ជួរ នៅ mobile */</span>
+<span class="s">@media (max-width: 600px)</span> {
+  <span class="s">.grid</span> {
+    <span class="p">grid-template-columns</span>: <span class="cv">1fr</span>;
+  }
+}</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">display:grid</span>
+          <span class="tag-badge">repeat()</span>
+          <span class="tag-badge">@media</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS L7 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">07</div>
+        <div class="lesson-title">Transitions &amp; Animations</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">CSS Animation ជួយបន្ថែម ចលនា ក្លាយ ឱ្យ web ស្រស់ស្អាត ។ transition សម្រាប់ hover effect, @keyframes សម្រាប់ animation ស្មុគ្រស្មាញ។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS</span></div>
+          <div class="code-content"><pre><span class="s">.btn</span> {
+  <span class="p">background</span>: <span class="cv">#264de4</span>;
+  <span class="p">transition</span>: <span class="cv">all 0.3s ease</span>;
+}
+<span class="s">.btn:hover</span> {
+  <span class="p">transform</span>: <span class="cv">scale(1.05)</span>;
+  <span class="p">box-shadow</span>: <span class="cv">0 8px 20px rgba(0,0,0,0.2)</span>;
+}
+
+<span class="cm">/* Animation ជំងឺ Loading */</span>
+<span class="s">@keyframes spin</span> {
+  <span class="s">from</span> { <span class="p">transform</span>: <span class="cv">rotate(0deg)</span>; }
+  <span class="s">to</span>   { <span class="p">transform</span>: <span class="cv">rotate(360deg)</span>; }
+}
+<span class="s">.loader</span> {
+  <span class="p">animation</span>: <span class="cv">spin 1s linear infinite</span>;
+}</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">transition</span>
+          <span class="tag-badge">@keyframes</span>
+          <span class="tag-badge">transform</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS L8 QUIZ -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">❓</div>
+        <div class="lesson-title">សំណួរ CSS</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">ពិនិត្យការយល់ CSS។</p>
+        <div class="quiz-box">
+          <div class="quiz-q">Property មួយណាប្រើដើម្បី center element ក្នុង Flexbox?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">A. align-text: center</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'correct')">B. justify-content: center</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">C. float: center</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">D. position: center</button>
+          </div>
+        </div>
+        <div class="quiz-box" style="margin-top:0.8rem">
+          <div class="quiz-q">CSS class selector សម្គាល់ ដោយ symbol ណា?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">A. #</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'correct')">B. .</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">C. @</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">D. *</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== PART 3: JavaScript ==================== -->
+<div class="part-divider js-div" id="part3">
+  <div class="part-divider-label">⚡ ផ្នែកទី ៣ — JavaScript (JS)</div>
+</div>
+
+<div class="section js-theme">
+  <div class="section-header">
+    <div class="section-tag">PART 3</div>
+    <h2>⚡ JavaScript — ភ្ញឺ គេហទំព័រ</h2>
+    <p>JavaScript ជួយបន្ថែមមុខងារ ជំងឺ ការគណនា ការឆ្លើយតប ចលនា ការស្នើ API និងច្រើនទៀត!</p>
+  </div>
+  <div class="lessons-grid">
+
+    <!-- JS L1 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">01</div>
+        <div class="lesson-title">Variables &amp; Data Types</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">Variable គឺដូចប្រអប់ស្តុកទុកតម្លៃ។ ជ្រើស let (ផ្លាស់ប្ដូរបាន), const (ថេរ), var (ចាស់)។ JS មាន type: string, number, boolean, array, object, null, undefined.</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">JavaScript</span></div>
+          <div class="code-content"><pre><span class="cm">// Variable declarations</span>
+<span class="k">let</span> name <span class="op">=</span> <span class="str">"ដារ៉ា"</span>;
+<span class="k">const</span> age <span class="op">=</span> <span class="num">20</span>;
+<span class="k">let</span> isStudent <span class="op">=</span> <span class="k">true</span>;
+
+<span class="cm">// Array (បញ្ជី)</span>
+<span class="k">let</span> subjects <span class="op">=</span> [<span class="str">"HTML"</span>, <span class="str">"CSS"</span>, <span class="str">"JS"</span>];
+
+<span class="cm">// Object (វត្ថុ)</span>
+<span class="k">let</span> student <span class="op">=</span> {
+  name: <span class="str">"ដារ៉ា"</span>,
+  age: <span class="num">20</span>,
+  grade: <span class="str">"A"</span>
+};
+
+console.<span class="fn">log</span>(student.name);</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">let</span>
+          <span class="tag-badge">const</span>
+          <span class="tag-badge">string / number</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS L2 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">02</div>
+        <div class="lesson-title">Conditions — if / else</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">if/else ជួយឱ្យ code ធ្វើការសម្រេចចិត្ត។ ប្រើ comparison operators: ==, ===, !=, &gt;, &lt;, &gt;=, &lt;= ដើម្បីធ្វើការប្រៀបធៀប។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">JavaScript</span></div>
+          <div class="code-content"><pre><span class="k">let</span> score <span class="op">=</span> <span class="num">75</span>;
+
+<span class="k">if</span> (score <span class="op">>=</span> <span class="num">90</span>) {
+  console.<span class="fn">log</span>(<span class="str">"ថ្នាក់ A — ល្អប្រសើរ!"</span>);
+} <span class="k">else if</span> (score <span class="op">>=</span> <span class="num">70</span>) {
+  console.<span class="fn">log</span>(<span class="str">"ថ្នាក់ B — ល្អ"</span>);
+} <span class="k">else if</span> (score <span class="op">>=</span> <span class="num">50</span>) {
+  console.<span class="fn">log</span>(<span class="str">"ថ្នាក់ C — មធ្យម"</span>);
+} <span class="k">else</span> {
+  console.<span class="fn">log</span>(<span class="str">"ធ្លាក់ — ត្រូវរៀនបន្ថែម"</span>);
+}
+
+<span class="cm">// ternary operator</span>
+<span class="k">let</span> pass <span class="op">=</span> score <span class="op">>=</span> <span class="num">50</span>
+  <span class="op">?</span> <span class="str">"ជាប់"</span> <span class="op">:</span> <span class="str">"ធ្លាក់"</span>;</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">if / else</span>
+          <span class="tag-badge">>=</span>
+          <span class="tag-badge">ternary ?:</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS L3 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">03</div>
+        <div class="lesson-title">Loops — for / while</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">Loop ជួយឱ្យ code ដំណើរការម្ដងហើយម្ដងទៀត។ for loop ល្អបំផុតសម្រាប់ Array; while loop ល្អសម្រាប់ loop ដែលមិនដឹងចំនួន iteration ជាមុន។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">JavaScript</span></div>
+          <div class="code-content"><pre><span class="cm">// for loop</span>
+<span class="k">for</span> (<span class="k">let</span> i <span class="op">=</span> <span class="num">1</span>; i <span class="op">&lt;=</span> <span class="num">5</span>; i<span class="op">++</span>) {
+  console.<span class="fn">log</span>(<span class="str">"ជំហានទី "</span> <span class="op">+</span> i);
+}
+
+<span class="cm">// loop ក្នុង array</span>
+<span class="k">let</span> fruits <span class="op">=</span> [<span class="str">"ស្វាយ"</span>,<span class="str">"ល្ហុង"</span>,<span class="str">"ក្រូច"</span>];
+fruits.<span class="fn">forEach</span>(fruit <span class="op">=></span> {
+  console.<span class="fn">log</span>(<span class="str">"ផ្លែ: "</span> <span class="op">+</span> fruit);
+});
+
+<span class="cm">// while loop</span>
+<span class="k">let</span> n <span class="op">=</span> <span class="num">0</span>;
+<span class="k">while</span> (n <span class="op">&lt;</span> <span class="num">3</span>) {
+  console.<span class="fn">log</span>(n);
+  n<span class="op">++</span>;
+}</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">for loop</span>
+          <span class="tag-badge">forEach</span>
+          <span class="tag-badge">while</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS L4 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">04</div>
+        <div class="lesson-title">Functions — មុខងារ</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">Function គឺជាប្រអប់ code ដែលអាចហៅប្រើម្ដងហើយម្ដងទៀត។ Arrow function (=&gt;) ជាបែបទំនើបជាង function ធម្មតា។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">JavaScript</span></div>
+          <div class="code-content"><pre><span class="cm">// Function ធម្មតា</span>
+<span class="k">function</span> <span class="fn">greet</span>(name) {
+  <span class="k">return</span> <span class="str">"សួស្ដី "</span> <span class="op">+</span> name <span class="op">+</span> <span class="str">"!"</span>;
+}
+
+<span class="cm">// Arrow function</span>
+<span class="k">const</span> <span class="fn">add</span> <span class="op">=</span> (a, b) <span class="op">=></span> a <span class="op">+</span> b;
+
+<span class="cm">// ហៅ function</span>
+console.<span class="fn">log</span>(<span class="fn">greet</span>(<span class="str">"ដារ៉ា"</span>));
+console.<span class="fn">log</span>(<span class="fn">add</span>(<span class="num">5</span>, <span class="num">3</span>));
+
+<span class="cm">// Default parameter</span>
+<span class="k">function</span> <span class="fn">hello</span>(name <span class="op">=</span> <span class="str">"អ្នកប្រើ"</span>) {
+  <span class="k">return</span> <span class="str">`ស្វាគមន៍ ${name}!`</span>;
+}</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">function</span>
+          <span class="tag-badge">arrow =&gt;</span>
+          <span class="tag-badge">return</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS L5 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">05</div>
+        <div class="lesson-title">DOM Manipulation</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">DOM (Document Object Model) ជួយឱ្យ JavaScript ផ្លាស់ប្ដូរ HTML ។ ប្រើ getElementById, querySelector ដើម្បីជ្រើស element ហើយ innerHTML, style ដើម្បីផ្លាស់ប្ដូរ។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">JavaScript</span></div>
+          <div class="code-content"><pre><span class="cm">// ជ្រើស element</span>
+<span class="k">const</span> title <span class="op">=</span> document
+  .<span class="fn">getElementById</span>(<span class="str">"myTitle"</span>);
+<span class="k">const</span> btn <span class="op">=</span> document
+  .<span class="fn">querySelector</span>(<span class="str">".btn"</span>);
+
+<span class="cm">// ផ្លាស់ប្ដូរ content</span>
+title.innerHTML <span class="op">=</span> <span class="str">"ចំណងជើងថ្មី!"</span>;
+
+<span class="cm">// ផ្លាស់ប្ដូរ style</span>
+title.style.color <span class="op">=</span> <span class="str">"red"</span>;
+title.style.fontSize <span class="op">=</span> <span class="str">"2rem"</span>;
+
+<span class="cm">// បន្ថែម / លុប class</span>
+title.classList.<span class="fn">add</span>(<span class="str">"highlight"</span>);
+title.classList.<span class="fn">remove</span>(<span class="str">"old"</span>);</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">getElementById</span>
+          <span class="tag-badge">innerHTML</span>
+          <span class="tag-badge">classList</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS L6 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">06</div>
+        <div class="lesson-title">Events — ព្រឹត្តិការណ៍</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">Events ជួយ JS ឆ្លើយតបទៅការធ្វើនៃអ្នកប្រើ ដូចជា click, mouseover, keydown, submit ។ addEventListener ជាវិធីល្អបំផុត!</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">JavaScript</span></div>
+          <div class="code-content"><pre><span class="k">const</span> btn <span class="op">=</span> document
+  .<span class="fn">querySelector</span>(<span class="str">"#myBtn"</span>);
+
+<span class="cm">// Click event</span>
+btn.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, () <span class="op">=></span> {
+  <span class="fn">alert</span>(<span class="str">"ចុចហើយ! 🎉"</span>);
+});
+
+<span class="cm">// Input event</span>
+<span class="k">const</span> input <span class="op">=</span> document
+  .<span class="fn">querySelector</span>(<span class="str">"input"</span>);
+input.<span class="fn">addEventListener</span>(<span class="str">"input"</span>, (e) <span class="op">=></span> {
+  console.<span class="fn">log</span>(e.target.value);
+});
+
+<span class="cm">// Keyboard event</span>
+document.<span class="fn">addEventListener</span>(<span class="str">"keydown"</span>,
+  (e) <span class="op">=></span> console.<span class="fn">log</span>(e.key)
+);</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">addEventListener</span>
+          <span class="tag-badge">click</span>
+          <span class="tag-badge">event.target</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS L7 -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">07</div>
+        <div class="lesson-title">Async / Fetch API</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">Async/Await ជួយ JS ទទួលទិន្នន័យពី Server ដោយ​មិនឱ្យ block ទំព័រ។ fetch() ប្រើទទួល data ពី API (JSON) ហើយ async/await ធ្វើឱ្យ code អានងាយ។</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">JavaScript</span></div>
+          <div class="code-content"><pre><span class="cm">// Fetch ទិន្នន័យពី API</span>
+<span class="k">async function</span> <span class="fn">getUsers</span>() {
+  <span class="k">try</span> {
+    <span class="k">const</span> res <span class="op">=</span> <span class="k">await</span> <span class="fn">fetch</span>(
+      <span class="str">"https://api.example.com/users"</span>
+    );
+    <span class="k">const</span> data <span class="op">=</span> <span class="k">await</span> res.<span class="fn">json</span>();
+
+    data.<span class="fn">forEach</span>(user <span class="op">=></span> {
+      console.<span class="fn">log</span>(user.name);
+    });
+  } <span class="k">catch</span> (err) {
+    console.<span class="fn">error</span>(<span class="str">"Error:"</span>, err);
+  }
+}
+
+<span class="fn">getUsers</span>();</pre></div>
+        </div>
+        <div class="lesson-tags">
+          <span class="tag-badge">async/await</span>
+          <span class="tag-badge">fetch()</span>
+          <span class="tag-badge">try/catch</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS L8 QUIZ -->
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="lesson-num">❓</div>
+        <div class="lesson-title">សំណួរ JavaScript</div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-desc">ពិនិត្យការយល់ JavaScript!</p>
+        <div class="quiz-box">
+          <div class="quiz-q">Method ណាប្រើដើម្បីផ្លាស់ប្ដូរ text ក្នុង element HTML?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">A. element.textChange</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'correct')">B. element.innerHTML</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">C. element.setValue</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">D. element.modify</button>
+          </div>
+        </div>
+        <div class="quiz-box" style="margin-top:0.8rem">
+          <div class="quiz-q">keyword ណាប្រើប្រកាស variable ដែលមិនអាចផ្លាស់ប្ដូរ?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">A. let</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">B. var</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'correct')">C. const</button>
+            <button class="quiz-opt" onclick="quizAnswer(this,'wrong')">D. static</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span>IT Course KH</span> 🖥️</div>
+  <div class="footer-tech">
+    <span class="h">HTML5</span>
+    <span class="c">CSS3</span>
+    <span class="j">JavaScript ES6+</span>
+  </div>
+  <p>© ២០២៦ វគ្គសិក្សា IT ជាភាសាខ្មែរ · សម្រាប់អ្នកចាប់ផ្តើម</p>
+  <p style="margin-top:0.5rem; font-size:0.75rem;">ជំរុញដោយ ❤️ ក្ដីស្រឡាញ់ចំពោះ​បច្ចេកវិទ្យា</p>
+</footer>
+
+<script>
+function quizAnswer(btn, result) {
+  const container = btn.closest('.quiz-options');
+  const all = container.querySelectorAll('.quiz-opt');
+  all.forEach(b => b.disabled = true);
+  btn.classList.add(result);
+  if (result === 'correct') {
+    btn.textContent = '✅ ' + btn.textContent + ' — ត្រឹមត្រូវ!';
+  } else {
+    btn.textContent = '❌ ' + btn.textContent + ' — មិនត្រូវ';
+    // show correct
+    all.forEach(b => {
+      if (b !== btn) {
+        const tempBtn = b.cloneNode(true);
+        tempBtn.disabled = true;
+        b.parentNode.replaceChild(tempBtn, b);
+      }
+    });
+  }
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.lesson-card').forEach((card, i) => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(24px)';
+  card.style.transition = `opacity 0.5s ease ${i * 0.05}s, transform 0.5s ease ${i * 0.05}s`;
+  observer.observe(card);
+});
+</script>
+</body>
+</html>
